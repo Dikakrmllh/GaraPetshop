@@ -92,12 +92,22 @@
             {{-- Tabel transaksi yang masuk hasil laporan --}}
             <div class="bg-white rounded-lg shadow-sm">
                 <div class="p-6 border-b">
-                    <h3 class="text-lg font-semibold text-gray-800">
-                        Daftar Laporan Penjualan
-                    </h3>
-                    <p class="mt-1 text-sm text-gray-500">
-                        Laporan ini menampilkan transaksi penjualan berdasarkan filter yang dipilih.
-                    </p>
+                    <div class="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                        <div>
+                            <h3 class="text-lg font-semibold text-gray-800">
+                                Daftar Laporan Penjualan
+                            </h3>
+                            <p class="mt-1 text-sm text-gray-500">
+                                Laporan ini menampilkan transaksi penjualan berdasarkan filter yang dipilih.
+                            </p>
+                        </div>
+
+                        <a href="{{ route('reports.sales.pdf', request()->query()) }}"
+                           target="_blank"
+                           class="inline-flex items-center justify-center px-4 py-2 bg-red-600 text-white rounded-lg text-sm font-medium hover:bg-red-700">
+                            Cetak PDF
+                        </a>
+                    </div>
                 </div>
 
                 <div class="overflow-x-auto">
@@ -163,8 +173,8 @@
 
                         <tfoot class="bg-gray-50 font-semibold">
                             <tr>
-                                <td colspan="4" class="px-4 py-3 text-right">
-                                    Total Pada Filter Ini
+                                <td colspan="7" class="px-4 py-3 text-right">
+                                    Total Penjualan: 
                                 </td>
                                 <td class="px-4 py-3 text-right">
                                     Rp {{ number_format($totalIncome, 0, ',', '.') }}

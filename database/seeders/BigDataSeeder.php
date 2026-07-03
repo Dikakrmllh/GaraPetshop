@@ -112,7 +112,7 @@ class BigDataSeeder extends Seeder
 
     private function seedUsers()
     {
-        // Akun dummy dibuat idempotent agar seeder aman dijalankan ulang.
+        // Akun dummy dibuat konsisten agar seeder aman dijalankan ulang.
         $users = collect();
 
         $users->push(User::updateOrCreate(

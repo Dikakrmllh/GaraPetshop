@@ -64,9 +64,15 @@ require __DIR__.'/auth.php';
         Route::middleware([RoleMiddleware::class . ':admin'])->group(function () {
         Route::get('/laporan-penjualan', [ReportController::class, 'sales'])
             ->name('reports.sales');
+
+        Route::get('/laporan-penjualan/cetak-pdf', [ReportController::class, 'printSalesPdf'])
+            ->name('reports.sales.pdf');
         
         Route::get('/laporan-stok', [ReportController::class, 'stocks'])
             ->name('reports.stocks');  
+
+        Route::get('/laporan-stok/cetak-pdf', [ReportController::class, 'printStocksPdf'])
+            ->name('reports.stocks.pdf');
         });
 
         // Pengelolaan akun internal admin dan kasir.
